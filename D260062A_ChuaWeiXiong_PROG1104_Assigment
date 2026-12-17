@@ -1,0 +1,444 @@
+package com.example;
+
+
+import javafx.application.Application;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.HBox;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.layout.GridPane;
+import javafx.scene.shape.Line;
+import java.util.Arrays;
+public class D260062A_ChuaWeiXiong_PROG1104_Assigment extends Application {
+    private int bun_num;
+    private int patty_num;
+    private int cheese_num;
+    private int lettuce_num;
+    private int tomato_num;
+    private int onion_num;
+    private int pickles_num;
+    private int burger_num;
+
+    private int burger_count = 0;
+    private String[][] burgerID = new String[10][9];
+    private int line = 0;
+    private Pane summaryPane = new Pane();
+    private String[] summaryA = new String[10];
+    private Label summaryLabel = new Label();
+    double totalRM;
+    double totalCal;
+    double allRM;
+    double allCal;
+    public void v1(GridPane pane, String burger,Stage stage) {
+        bun_num=1;
+        patty_num=1;
+        cheese_num=1;
+        lettuce_num=1;
+        tomato_num=1;
+        onion_num=1;
+        pickles_num=1;
+        burger_num=1;
+        pane.setVgap(5);
+        pane.setHgap(10);
+        System.out.println("Hello "+burger);
+        pane.getChildren().clear();
+        pane.add(new Label("select Ingredient"), 1, 1);
+        Line l1 = new Line(0,0,160,0);
+        pane.add(l1, 1, 2);
+        pane.add(new Label("amount"), 3, 1);
+        pane.add(new Label("RM"), 5, 1);
+        pane.add(new Label("cal"), 6, 1);
+
+        Button b1 = new Button("-");
+        Button b11 = new Button("+");
+        Button b2 = new Button("-");
+        Button b22 = new Button("+");
+        Button b3 = new Button("-");
+        Button b33 = new Button("+");
+        Button b4 = new Button("-");
+        Button b44 = new Button("+");
+        Button b5 = new Button("-");
+        Button b55 = new Button("+");
+        Button b6 = new Button("-");
+        Button b66 = new Button("+");
+        Button b7 = new Button("-");
+        Button b77 = new Button("+");
+        Button b8 = new Button("-");
+        Button b88 = new Button("+");
+
+        pane.add(new Label("Bun"), 1, 3);
+        pane.add(new Label("patty"), 1, 4);
+        pane.add(new Label("Cheese"), 1, 5);
+        pane.add(new Label("Lettuce"), 1, 6);
+        pane.add(new Label("tomato"), 1, 7);
+        pane.add(new Label("Onion"), 1, 8);
+        pane.add(new Label("Pickles"), 1, 9);
+        pane.add(new Label("Burger"), 1, 10);
+        Label bun_label = new Label(String.valueOf(bun_num));
+        Label patty_label = new Label(String.valueOf(patty_num));
+        Label cheese_label = new Label(String.valueOf(cheese_num));
+        Label lettuce_label = new Label(String.valueOf(lettuce_num));
+        Label tomato_label = new Label(String.valueOf(tomato_num));
+        Label onion_label = new Label(String.valueOf(onion_num));
+        Label pickles_label = new Label(String.valueOf(pickles_num));
+        Label burger_label = new Label(String.valueOf(burger_num));
+        pane.add(bun_label, 3, 3);
+        pane.add(patty_label, 3, 4);
+        pane.add(cheese_label, 3, 5);
+        pane.add(lettuce_label, 3, 6);
+        pane.add(tomato_label, 3, 7);
+        pane.add(onion_label, 3, 8);
+        pane.add(pickles_label, 3, 9);
+        pane.add(burger_label, 3, 10);
+
+        pane.add(b1,2,3);
+        pane.add(b2,2,4);
+        pane.add(b3,2,5);
+        pane.add(b4,2,6);
+        pane.add(b5,2,7);
+        pane.add(b6,2,8);
+        pane.add(b7,2,9);
+        pane.add(b8,2,10);
+        pane.add(b11,4,3);
+        pane.add(b22,4,4);
+        pane.add(b33,4,5);
+        pane.add(b44,4,6);
+        pane.add(b55,4,7);
+        pane.add(b66,4,8);
+        pane.add(b77,4,9);
+        pane.add(b88,4,10);
+        Label burger_RM[] = new Label[8];
+        double setRM[] = new double[]{1,2,0.5,0.5,0.5,0.5,0.5,5.5};
+        for (int i = 0; i < 8; i++) {
+            burger_RM[i] = new Label(String.valueOf(setRM[i]));
+            pane.add(burger_RM[i], 5, i + 3);
+        }
+        Label burger_cal[] = new Label[8];
+        int setCal[] = new int[]{50,100,50,10,10,10,10,500};
+        for (int i = 0; i < 8; i++) {
+            burger_cal[i] = new Label(String.valueOf(setCal[i]));
+            pane.add(burger_cal[i], 6, i + 3);
+        }
+        totalRM = setRM[7];
+        totalCal = setCal[7];
+        Button submit = new Button("Submit");
+        pane.add(submit, 3, 11);
+        submit.setOnAction(e -> {
+            burgerID[burger_count][0] = String.valueOf(bun_num);
+            burgerID[burger_count][1] = String.valueOf(patty_num);
+            burgerID[burger_count][2] = String.valueOf(cheese_num);
+            burgerID[burger_count][3] = String.valueOf(lettuce_num);
+            burgerID[burger_count][4] = String.valueOf(tomato_num);
+            burgerID[burger_count][5] = String.valueOf(onion_num);
+            burgerID[burger_count][6] = String.valueOf(pickles_num);
+            burgerID[burger_count][7] = String.valueOf(burger_num);
+            burgerID[burger_count][8] = burger;
+            burger_count++;
+            allRM+=totalRM;
+            allCal+=totalCal;
+            pane.getChildren().clear();
+            v0(pane,stage);
+        });
+
+        b1.setOnAction(e -> {
+            if(bun_num>1){bun_num--;
+                bun_label.setText(String.valueOf(bun_num));
+                burger_RM[0].setText(String.valueOf(bun_num*setRM[0]));
+                burger_cal[0].setText(String.valueOf(bun_num*setCal[0]));
+                totalRM-=setRM[0];
+                totalCal-=setCal[0];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+
+    }});
+        b11.setOnAction(e -> {
+            if(bun_num<9){bun_num++;
+                bun_label.setText(String.valueOf(bun_num));
+                burger_RM[0].setText(String.valueOf(bun_num*setRM[0]));
+                burger_cal[0].setText(String.valueOf(bun_num*setCal[0]));
+                totalRM+=setRM[0];
+                totalCal+=setCal[0];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+
+        }});
+        b2.setOnAction(e -> {
+            if(patty_num>1){patty_num--;
+                patty_label.setText(String.valueOf(patty_num));
+                burger_RM[1].setText(String.valueOf(patty_num*setRM[1]));
+                burger_cal[1].setText(String.valueOf(patty_num*setCal[1]));
+                totalRM-=setRM[1];
+                totalCal-=setCal[1];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+    }});
+        b22.setOnAction(e -> {
+            if(patty_num<9){patty_num++;
+                patty_label.setText(String.valueOf(patty_num));
+                burger_RM[1].setText(String.valueOf(patty_num*setRM[1]));
+                burger_cal[1].setText(String.valueOf(patty_num*setCal[1]));
+                totalRM+=setRM[1];
+                totalCal+=setCal[1];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+    }});
+        b3.setOnAction(e -> {
+            if(cheese_num>0){cheese_num--;
+                cheese_label.setText(String.valueOf(cheese_num));
+                burger_RM[2].setText(String.valueOf(cheese_num*setRM[2]));
+                burger_cal[2].setText(String.valueOf(cheese_num*setCal[2]));
+                totalRM-=setRM[2];
+                totalCal-=setCal[2];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+
+    }});
+        b33.setOnAction(e -> {
+            if(cheese_num<9){cheese_num++;
+                cheese_label.setText(String.valueOf(cheese_num));
+                burger_RM[2].setText(String.valueOf(cheese_num*setRM[2]));
+                burger_cal[2].setText(String.valueOf(cheese_num*setCal[2]));
+                totalRM+=setRM[2];
+                totalCal+=setCal[2];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+    }});
+        b4.setOnAction(e -> {
+            if(lettuce_num>0){lettuce_num--;
+                lettuce_label.setText(String.valueOf(lettuce_num));
+                burger_RM[3].setText(String.valueOf(lettuce_num*setRM[3]));
+                burger_cal[3].setText(String.valueOf(lettuce_num*setCal[3]));
+                totalRM-=setRM[3];
+                totalCal-=setCal[3];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+        }});
+        b44.setOnAction(e -> {
+            if(lettuce_num<9){lettuce_num++;
+                lettuce_label.setText(String.valueOf(lettuce_num));
+                burger_RM[3].setText(String.valueOf(lettuce_num*setRM[3]));
+                burger_cal[3].setText(String.valueOf(lettuce_num*setCal[3]));
+                totalRM+=setRM[3];
+                totalCal+=setCal[3];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+        }});
+        b5.setOnAction(e -> {
+            if(tomato_num>0){tomato_num--;
+                tomato_label.setText(String.valueOf(tomato_num));
+                burger_RM[4].setText(String.valueOf(tomato_num*setRM[4]));
+                burger_cal[4].setText(String.valueOf(tomato_num*setCal[4]));
+                totalRM-=setRM[4];
+                totalCal-=setCal[4];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+    }});
+        b55.setOnAction(e -> {
+            if(tomato_num<9){tomato_num++;
+                tomato_label.setText(String.valueOf(tomato_num));
+                burger_RM[4].setText(String.valueOf(tomato_num*setRM[4]));
+                burger_cal[4].setText(String.valueOf(tomato_num*setCal[4]));
+                totalRM+=setRM[4];
+                totalCal+=setCal[4];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+            }
+        });
+        b6.setOnAction(e -> {
+            if(onion_num>0){onion_num--;
+                onion_label.setText(String.valueOf(onion_num));
+                burger_RM[5].setText(String.valueOf(onion_num*setRM[5]));
+                burger_cal[5].setText(String.valueOf(onion_num*setCal[5]));
+                totalRM-=setRM[5];
+                totalCal-=setCal[5];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+            }
+        });
+        b66.setOnAction(e -> {
+            if(onion_num<9){onion_num++;
+                onion_label.setText(String.valueOf(onion_num));
+                burger_RM[5].setText(String.valueOf(onion_num*setRM[5]));
+                burger_cal[5].setText(String.valueOf(onion_num*setCal[5]));
+                totalRM+=setRM[5];
+                totalCal+=setCal[5];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+            }
+        });
+        b7.setOnAction(e -> {
+            if(pickles_num>0){pickles_num--;
+                pickles_label.setText(String.valueOf(pickles_num));
+                burger_RM[6].setText(String.valueOf(pickles_num*setRM[6]));
+                burger_cal[6].setText(String.valueOf(pickles_num*setCal[6]));
+                totalRM-=setRM[6];
+                totalCal-=setCal[6];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+            }
+        });
+        b77.setOnAction(e -> {
+            if(pickles_num<9){pickles_num++;
+                pickles_label.setText(String.valueOf(pickles_num));
+                burger_RM[6].setText(String.valueOf(pickles_num*setRM[6]));
+                burger_cal[6].setText(String.valueOf(pickles_num*setCal[6]));
+                burger_RM[7].setText(String.valueOf((totalRM+setRM[6])*burger_num));
+                totalRM+=setRM[6];
+                totalCal+=setCal[6];
+                burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+                burger_cal[7].setText(String.valueOf(totalCal*burger_num));
+            }
+        });
+        b8.setOnAction(e -> {
+            if(burger_num>1)burger_num--;
+            burger_label.setText(String.valueOf(burger_num));
+            burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+        });
+        b88.setOnAction(e -> {
+            if(burger_num<5)burger_num++;
+            burger_label.setText(String.valueOf(burger_num));
+            burger_RM[7].setText(String.valueOf(totalRM*burger_num));
+        });
+
+    }
+
+    public void v0(GridPane pane,Stage stage) {
+        pane.setHgap(10);
+        pane.setVgap(10);
+
+        int burger;
+        pane.add(new Label("select burger"), 1, 1);
+        Line l1 = new Line(0,0,200,0);
+        pane.add(l1, 1, 2);
+        Button b1 = new Button("click me");
+        Button b2 = new Button("click me");
+        Button b3 = new Button("click me");
+        pane.add(new Label("Beef"), 1, 3);
+        pane.add(new Label("Chicken"), 1, 4);
+        pane.add(new Label("Fish"), 1, 5);
+
+        pane.add(b1,2,3);
+        pane.add(b2,2,4);
+        pane.add(b3,2,5);
+        b1.setOnAction(e -> {
+            v1(pane, "Beef",stage);
+        });
+        b2.setOnAction(e -> {
+            v1(pane, "Chicken",stage);
+        });
+        b3.setOnAction(e -> {
+            v1(pane, "Fish",stage);
+        });
+
+        Button summit = new Button("Submit");
+        pane.add(summit, 3, 15);
+
+        Button close = new Button("Close");
+        close.setLayoutX(10);
+        close.setLayoutY(250);
+
+        Button next = new Button("next");
+        next.setLayoutX(150);
+        next.setLayoutY(250);
+
+        Button previous = new Button("previous");
+        previous.setLayoutX(80);
+        previous.setLayoutY(250);
+
+        previous.setOnAction(e -> {
+            if(line > 0){
+                System.out.println("previous");
+                line--;
+            }
+            System.out.println(summaryLabel.getText());
+            summaryLabel.setText(summaryA[line]);
+            summaryPane.getChildren().removeAll(summaryLabel);
+            Label summaryLabel = new Label(summaryA[line]);
+            summaryPane.getChildren().add(summaryLabel);
+            System.out.println(summaryLabel.getText());
+        });
+
+        next.setOnAction(e -> {
+            if(summaryA[line+1] != null){
+                System.out.println("next");
+                line++;
+            }
+            System.out.println(summaryLabel.getText());
+            summaryLabel.setText(summaryA[line]);
+            summaryPane.getChildren().removeAll(summaryLabel);
+            Label summaryLabel = new Label(summaryA[line]);
+            summaryPane.getChildren().add(summaryLabel);
+            System.out.println(summaryLabel.getText());
+        });
+        close.setOnAction(e -> {
+            Stage s1 = (Stage) close.getScene().getWindow();
+            s1.close();
+        });
+        summit.setOnAction(e -> {
+            line = 0;
+            if(burgerID[0][0] == null){
+                Pane summaryPane = new Pane();
+                Label ero = new Label("no order");
+                Scene summaryScene = new Scene(summaryPane, 200, 150);
+                summaryPane.getChildren().add(ero);
+                Stage s2 = new Stage();
+                s2.setScene(summaryScene);
+                s2.show();
+            }
+            else{
+                Pane summaryPane = new Pane();
+                summaryA[0]="Total:\n\nburger: "+burger_count+"\nRm: "+allRM+"\nCal "+allCal;
+                for (int i = 0; i < burger_count; i++) {
+                    if (burgerID[i][0] != null) {
+                        
+                        String[] ingredients = {"Bun", "Patty", "Cheese", "Lettuce", "Tomato", "Onion", "Pickles", "Burger"};
+                        summaryA[i+1] =  (i + 1) + "# " + burgerID[i][8] + " burger";
+                        for (int j = 0; j < ingredients.length; j++) {
+                            if (burgerID[i][j].equals("1") == false) {
+                                
+                                summaryA[i+1] = summaryA[i+1] + "\n   *" + ingredients[j] + ": " + burgerID[i][j];
+                            }
+                        }
+                        summaryA[i+1] = summaryA[i+1] + "\n";
+                    }
+                }
+                summaryLabel.setText(summaryA[0]);
+                
+                summaryLabel.setLayoutX(10);
+                summaryLabel.setLayoutY(10);
+                Scene summaryScene = new Scene(summaryPane, 200, 300);
+                summaryPane.getChildren().addAll(summaryLabel,close,next,previous);
+                Stage s2 = new Stage();
+                s2.setScene(summaryScene);
+                s2.show();
+                stage.close();       
+        }
+        
+        });
+    }
+    
+
+    @Override
+    public void start(Stage stage) {
+        GridPane pane = new GridPane();
+        Scene scene = new Scene(pane, 400, 300);
+        stage.setScene(scene);
+        stage.show();
+        v0(pane,stage);
+    }
+
+    public static void main(String[] args) {
+        launch();
+    }
+}
